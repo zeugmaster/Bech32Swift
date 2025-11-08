@@ -1,0 +1,40 @@
+{
+  "": {
+    "swift-dependencies": "/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32Swift.build/master.swiftdeps"
+  },
+  "/Users/dariolass/Developer/Bech32Swift/Sources/Bech32Swift/Bech32.swift": {
+    "dependencies": "/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32Swift.build/Bech32.d",
+    "object": "/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32Swift.build/Bech32.swift.o",
+    "swiftmodule": "/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32Swift.build/Bech32~partial.swiftmodule",
+    "swift-dependencies": "/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32Swift.build/Bech32.swiftdeps",
+    "diagnostics": "/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32Swift.build/Bech32.dia"
+  },
+  "/Users/dariolass/Developer/Bech32Swift/Sources/Bech32Swift/Bech32Decoder.swift": {
+    "dependencies": "/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32Swift.build/Bech32Decoder.d",
+    "object": "/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32Swift.build/Bech32Decoder.swift.o",
+    "swiftmodule": "/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32Swift.build/Bech32Decoder~partial.swiftmodule",
+    "swift-dependencies": "/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32Swift.build/Bech32Decoder.swiftdeps",
+    "diagnostics": "/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32Swift.build/Bech32Decoder.dia"
+  },
+  "/Users/dariolass/Developer/Bech32Swift/Sources/Bech32Swift/Bech32Encoder.swift": {
+    "dependencies": "/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32Swift.build/Bech32Encoder.d",
+    "object": "/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32Swift.build/Bech32Encoder.swift.o",
+    "swiftmodule": "/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32Swift.build/Bech32Encoder~partial.swiftmodule",
+    "swift-dependencies": "/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32Swift.build/Bech32Encoder.swiftdeps",
+    "diagnostics": "/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32Swift.build/Bech32Encoder.dia"
+  },
+  "/Users/dariolass/Developer/Bech32Swift/Sources/Bech32Swift/Bech32Error.swift": {
+    "dependencies": "/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32Swift.build/Bech32Error.d",
+    "object": "/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32Swift.build/Bech32Error.swift.o",
+    "swiftmodule": "/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32Swift.build/Bech32Error~partial.swiftmodule",
+    "swift-dependencies": "/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32Swift.build/Bech32Error.swiftdeps",
+    "diagnostics": "/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32Swift.build/Bech32Error.dia"
+  },
+  "/Users/dariolass/Developer/Bech32Swift/Sources/Bech32Swift/Bech32Utilities.swift": {
+    "dependencies": "/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32Swift.build/Bech32Utilities.d",
+    "object": "/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32Swift.build/Bech32Utilities.swift.o",
+    "swiftmodule": "/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32Swift.build/Bech32Utilities~partial.swiftmodule",
+    "swift-dependencies": "/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32Swift.build/Bech32Utilities.swiftdeps",
+    "diagnostics": "/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32Swift.build/Bech32Utilities.dia"
+  }
+}

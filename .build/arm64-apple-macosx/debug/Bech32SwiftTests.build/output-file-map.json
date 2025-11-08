@@ -1,0 +1,12 @@
+{
+  "": {
+    "swift-dependencies": "/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32SwiftTests.build/master.swiftdeps"
+  },
+  "/Users/dariolass/Developer/Bech32Swift/Tests/Bech32SwiftTests/Bech32SwiftTests.swift": {
+    "dependencies": "/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32SwiftTests.build/Bech32SwiftTests.d",
+    "object": "/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32SwiftTests.build/Bech32SwiftTests.swift.o",
+    "swiftmodule": "/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32SwiftTests.build/Bech32SwiftTests~partial.swiftmodule",
+    "swift-dependencies": "/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32SwiftTests.build/Bech32SwiftTests.swiftdeps",
+    "diagnostics": "/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32SwiftTests.build/Bech32SwiftTests.dia"
+  }
+}

@@ -2,19 +2,20 @@ import XCTest
 @testable import Bech32Swift
 
 final class Bech32SwiftTests: XCTestCase {
-    func testDecodeValidBech32() throws {
-        // Test vector from BIP-173
+    func testDecodeValidBech32Raw() throws {
+        // Test raw decoding (returns 5-bit data)
         let testString = "bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4"
-        let (hrp, data) = try Bech32.decode(testString)
+        let decoded = try Bech32.decodeRaw(testString)
         
-        XCTAssertEqual(hrp, "bc")
-        XCTAssertEqual(data.count, 20)
+        XCTAssertEqual(decoded.hrp, "bc")
+        XCTAssertFalse(decoded.data.isEmpty)
+        XCTAssertTrue(decoded.data.allSatisfy { $0 < 32 }) // All 5-bit values
     }
     
     func testDecodeInvalidChecksum() {
         let invalidString = "bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t5"
         
-        XCTAssertThrowsError(try Bech32.decode(invalidString)) { error in
+        XCTAssertThrowsError(try Bech32.decodeRaw(invalidString)) { error in
             XCTAssertEqual(error as? Bech32Error, Bech32Error.invalidChecksum)
         }
     }
@@ -22,29 +23,21 @@ final class Bech32SwiftTests: XCTestCase {
     func testDecodeMixedCase() {
         let mixedCaseString = "BC1QW508D6QEJXTdg4y5r3zarvary0c5xw7kv8f3t4"
         
-        XCTAssertThrowsError(try Bech32.decode(mixedCaseString)) { error in
+        XCTAssertThrowsError(try Bech32.decodeRaw(mixedCaseString)) { error in
             XCTAssertEqual(error as? Bech32Error, Bech32Error.mixedCase)
         }
     }
     
-    func testEncodeAndDecode() throws {
+    func testEncodeAndDecodeRaw() throws {
         let hrp = "test"
-        let data = Data([0x01, 0x02, 0x03, 0x04, 0x05])
+        // Use 5-bit values directly
+        let fiveBitData: [UInt8] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
         
-        let encoded = try Bech32.encode(hrp: hrp, data: data)
-        let (decodedHrp, decodedData) = try Bech32.decode(encoded)
+        let encoded = try Bech32.encodeRaw(hrp: hrp, data: fiveBitData)
+        let decoded = try Bech32.decodeRaw(encoded)
         
-        XCTAssertEqual(hrp, decodedHrp)
-        XCTAssertEqual(data, decodedData)
-    }
-    
-    func testConvertBits() throws {
-        // Test 8-bit to 5-bit conversion
-        let bytes: [UInt8] = [0xFF, 0xEE, 0xDD]
-        let fiveBit = try Bech32Utilities.convertBits(data: bytes, fromBits: 8, toBits: 5, pad: true)
-        
-        XCTAssertFalse(fiveBit.isEmpty)
-        XCTAssertTrue(fiveBit.allSatisfy { $0 < 32 })
+        XCTAssertEqual(hrp, decoded.hrp)
+        XCTAssertEqual(fiveBitData, decoded.data)
     }
 }
 

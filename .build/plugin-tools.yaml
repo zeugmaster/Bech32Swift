@@ -1,0 +1,112 @@
+client:
+  name: basic
+  file-system: device-agnostic
+tools: {}
+targets:
+  "Bech32Swift-arm64-apple-macosx15.0-debug.module": ["<Bech32Swift-arm64-apple-macosx15.0-debug.module>"]
+  "Bech32SwiftPackageTests-arm64-apple-macosx15.0-debug.module": ["<Bech32SwiftPackageTests-arm64-apple-macosx15.0-debug.module>"]
+  "Bech32SwiftPackageTests-arm64-apple-macosx15.0-debug.test": ["<Bech32SwiftPackageTests-arm64-apple-macosx15.0-debug.test>"]
+  "Bech32SwiftTests-arm64-apple-macosx15.0-debug.module": ["<Bech32SwiftTests-arm64-apple-macosx15.0-debug.module>"]
+  "PackageStructure": ["<PackageStructure>"]
+  "main": ["<Bech32Swift-arm64-apple-macosx15.0-debug.module>"]
+  "test": ["<Bech32Swift-arm64-apple-macosx15.0-debug.module>","<Bech32SwiftPackageTests-arm64-apple-macosx15.0-debug.test>","<Bech32SwiftTests-arm64-apple-macosx15.0-debug.module>"]
+default: "main"
+nodes:
+  "/Users/dariolass/Developer/Bech32Swift/Sources/Bech32Swift/":
+    is-directory-structure: true
+    content-exclusion-patterns: [".git",".build"]
+  "/Users/dariolass/Developer/Bech32Swift/Tests/Bech32SwiftTests/":
+    is-directory-structure: true
+    content-exclusion-patterns: [".git",".build"]
+commands:
+  "/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32Swift.build/sources":
+    tool: write-auxiliary-file
+    inputs: ["<sources-file-list>","/Users/dariolass/Developer/Bech32Swift/Sources/Bech32Swift/Bech32.swift","/Users/dariolass/Developer/Bech32Swift/Sources/Bech32Swift/Bech32Decoder.swift","/Users/dariolass/Developer/Bech32Swift/Sources/Bech32Swift/Bech32Encoder.swift","/Users/dariolass/Developer/Bech32Swift/Sources/Bech32Swift/Bech32Error.swift","/Users/dariolass/Developer/Bech32Swift/Sources/Bech32Swift/Bech32Utilities.swift"]
+    outputs: ["/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32Swift.build/sources"]
+    description: "Write auxiliary file /Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32Swift.build/sources"
+
+  "/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32SwiftPackageTests.build/sources":
+    tool: write-auxiliary-file
+    inputs: ["<sources-file-list>","/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32SwiftPackageTests.derived/runner.swift"]
+    outputs: ["/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32SwiftPackageTests.build/sources"]
+    description: "Write auxiliary file /Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32SwiftPackageTests.build/sources"
+
+  "/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32SwiftPackageTests.derived/runner.swift":
+    tool: test-entry-point-tool
+    inputs: []
+    outputs: ["/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32SwiftPackageTests.derived/runner.swift"]
+
+  "/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32SwiftPackageTests.product/Objects.LinkFileList":
+    tool: write-auxiliary-file
+    inputs: ["<link-file-list>","/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32Swift.build/Bech32.swift.o","/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32Swift.build/Bech32Decoder.swift.o","/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32Swift.build/Bech32Encoder.swift.o","/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32Swift.build/Bech32Error.swift.o","/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32Swift.build/Bech32Utilities.swift.o","/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32SwiftPackageTests.build/runner.swift.o","/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32SwiftTests.build/Bech32SwiftTests.swift.o"]
+    outputs: ["/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32SwiftPackageTests.product/Objects.LinkFileList"]
+    description: "Write auxiliary file /Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32SwiftPackageTests.product/Objects.LinkFileList"
+
+  "/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32SwiftTests.build/sources":
+    tool: write-auxiliary-file
+    inputs: ["<sources-file-list>","/Users/dariolass/Developer/Bech32Swift/Tests/Bech32SwiftTests/Bech32SwiftTests.swift"]
+    outputs: ["/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32SwiftTests.build/sources"]
+    description: "Write auxiliary file /Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32SwiftTests.build/sources"
+
+  "/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt":
+    tool: write-auxiliary-file
+    inputs: ["<swift-get-version>","/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc"]
+    outputs: ["/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"]
+    always-out-of-date: "true"
+    description: "Write auxiliary file /Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt"
+
+  "<Bech32Swift-arm64-apple-macosx15.0-debug.module>":
+    tool: phony
+    inputs: ["/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32Swift.build/Bech32.swift.o","/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32Swift.build/Bech32Decoder.swift.o","/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32Swift.build/Bech32Encoder.swift.o","/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32Swift.build/Bech32Error.swift.o","/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32Swift.build/Bech32Utilities.swift.o","/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Modules/Bech32Swift.swiftmodule"]
+    outputs: ["<Bech32Swift-arm64-apple-macosx15.0-debug.module>"]
+
+  "<Bech32SwiftPackageTests-arm64-apple-macosx15.0-debug.module>":
+    tool: phony
+    inputs: ["/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32SwiftPackageTests.build/runner.swift.o","/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Modules/Bech32SwiftPackageTests.swiftmodule"]
+    outputs: ["<Bech32SwiftPackageTests-arm64-apple-macosx15.0-debug.module>"]
+
+  "<Bech32SwiftPackageTests-arm64-apple-macosx15.0-debug.test>":
+    tool: phony
+    inputs: ["/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32SwiftPackageTests.xctest/Contents/MacOS/Bech32SwiftPackageTests"]
+    outputs: ["<Bech32SwiftPackageTests-arm64-apple-macosx15.0-debug.test>"]
+
+  "<Bech32SwiftTests-arm64-apple-macosx15.0-debug.module>":
+    tool: phony
+    inputs: ["/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32SwiftTests.build/Bech32SwiftTests.swift.o","/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Modules/Bech32SwiftTests.swiftmodule"]
+    outputs: ["<Bech32SwiftTests-arm64-apple-macosx15.0-debug.module>"]
+
+  "C.Bech32Swift-arm64-apple-macosx15.0-debug.module":
+    tool: shell
+    inputs: ["/Users/dariolass/Developer/Bech32Swift/Sources/Bech32Swift/Bech32.swift","/Users/dariolass/Developer/Bech32Swift/Sources/Bech32Swift/Bech32Decoder.swift","/Users/dariolass/Developer/Bech32Swift/Sources/Bech32Swift/Bech32Encoder.swift","/Users/dariolass/Developer/Bech32Swift/Sources/Bech32Swift/Bech32Error.swift","/Users/dariolass/Developer/Bech32Swift/Sources/Bech32Swift/Bech32Utilities.swift","/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt","/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32Swift.build/sources"]
+    outputs: ["/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32Swift.build/Bech32.swift.o","/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32Swift.build/Bech32Decoder.swift.o","/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32Swift.build/Bech32Encoder.swift.o","/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32Swift.build/Bech32Error.swift.o","/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32Swift.build/Bech32Utilities.swift.o","/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Modules/Bech32Swift.swiftmodule"]
+    description: "Compiling Swift Module 'Bech32Swift' (5 sources)"
+    args: ["/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc","-module-name","Bech32Swift","-emit-dependencies","-emit-module","-emit-module-path","/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Modules/Bech32Swift.swiftmodule","-output-file-map","/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32Swift.build/output-file-map.json","-parse-as-library","-incremental","-c","@/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32Swift.build/sources","-I","/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Modules","-target","arm64-apple-macosx10.15","-incremental","-enable-batch-mode","-serialize-diagnostics","-index-store-path","/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/index/store","-Onone","-enable-testing","-j12","-DSWIFT_PACKAGE","-DDEBUG","-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE","-module-cache-path","/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/ModuleCache","-parseable-output","-parse-as-library","-emit-objc-header","-emit-objc-header-path","/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32Swift.build/include/Bech32Swift-Swift.h","-swift-version","5","-plugin-path","/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing","-sdk","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.0.sdk","-F","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks","-F","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks","-I","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib","-L","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib","-g","-Xcc","-isysroot","-Xcc","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.0.sdk","-Xcc","-F","-Xcc","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks","-Xcc","-F","-Xcc","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks","-Xcc","-fPIC","-Xcc","-g","-package-name","bech32swift"]
+
+  "C.Bech32SwiftPackageTests-arm64-apple-macosx15.0-debug.module":
+    tool: shell
+    inputs: ["/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32SwiftPackageTests.derived/runner.swift","/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt","/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Modules/Bech32SwiftTests.swiftmodule","/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32SwiftPackageTests.build/sources"]
+    outputs: ["/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32SwiftPackageTests.build/runner.swift.o","/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Modules/Bech32SwiftPackageTests.swiftmodule"]
+    description: "Compiling Swift Module 'Bech32SwiftPackageTests' (1 sources)"
+    args: ["/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc","-module-name","Bech32SwiftPackageTests","-emit-dependencies","-emit-module","-emit-module-path","/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Modules/Bech32SwiftPackageTests.swiftmodule","-output-file-map","/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32SwiftPackageTests.build/output-file-map.json","-parse-as-library","-incremental","-c","@/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32SwiftPackageTests.build/sources","-I","/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Modules","-target","arm64-apple-macosx10.15","-incremental","-enable-batch-mode","-serialize-diagnostics","-index-store-path","/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/index/store","-Onone","-enable-testing","-Xfrontend","-enable-cross-import-overlays","-j12","-DSWIFT_PACKAGE","-DDEBUG","-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE","-module-cache-path","/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/ModuleCache","-parseable-output","-parse-as-library","-emit-objc-header","-emit-objc-header-path","/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32SwiftPackageTests.build/include/Bech32SwiftPackageTests-Swift.h","-plugin-path","/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing","-sdk","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.0.sdk","-F","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks","-F","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks","-I","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib","-L","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib","-g","-Xcc","-isysroot","-Xcc","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.0.sdk","-Xcc","-F","-Xcc","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks","-Xcc","-F","-Xcc","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks","-Xcc","-fPIC","-Xcc","-g","-package-name","bech32swift"]
+
+  "C.Bech32SwiftPackageTests-arm64-apple-macosx15.0-debug.test":
+    tool: shell
+    inputs: ["/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32Swift.build/Bech32.swift.o","/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32Swift.build/Bech32Decoder.swift.o","/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32Swift.build/Bech32Encoder.swift.o","/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32Swift.build/Bech32Error.swift.o","/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32Swift.build/Bech32Utilities.swift.o","/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32SwiftPackageTests.build/runner.swift.o","/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32SwiftTests.build/Bech32SwiftTests.swift.o","/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32SwiftPackageTests.product/Objects.LinkFileList"]
+    outputs: ["/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32SwiftPackageTests.xctest/Contents/MacOS/Bech32SwiftPackageTests"]
+    description: "Linking ./.build/arm64-apple-macosx/debug/Bech32SwiftPackageTests.xctest/Contents/MacOS/Bech32SwiftPackageTests"
+    args: ["/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc","-L","/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug","-o","/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32SwiftPackageTests.xctest/Contents/MacOS/Bech32SwiftPackageTests","-module-name","Bech32SwiftPackageTests","-Xlinker","-no_warn_duplicate_libraries","-Xlinker","-bundle","-Xlinker","-rpath","-Xlinker","@loader_path/../../../","@/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32SwiftPackageTests.product/Objects.LinkFileList","-target","arm64-apple-macosx14.0","-Xlinker","-add_ast_path","-Xlinker","/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Modules/Bech32Swift.swiftmodule","-Xlinker","-add_ast_path","-Xlinker","/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Modules/Bech32SwiftPackageTests.swiftmodule","-Xlinker","-add_ast_path","-Xlinker","/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Modules/Bech32SwiftTests.swiftmodule","-plugin-path","/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing","-sdk","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.0.sdk","-F","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks","-F","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks","-I","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib","-L","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib","-g"]
+
+  "C.Bech32SwiftTests-arm64-apple-macosx15.0-debug.module":
+    tool: shell
+    inputs: ["/Users/dariolass/Developer/Bech32Swift/Tests/Bech32SwiftTests/Bech32SwiftTests.swift","/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/swift-version--58304C5D6DBC2206.txt","/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Modules/Bech32Swift.swiftmodule","/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32SwiftTests.build/sources"]
+    outputs: ["/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32SwiftTests.build/Bech32SwiftTests.swift.o","/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Modules/Bech32SwiftTests.swiftmodule"]
+    description: "Compiling Swift Module 'Bech32SwiftTests' (1 sources)"
+    args: ["/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc","-module-name","Bech32SwiftTests","-emit-dependencies","-emit-module","-emit-module-path","/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Modules/Bech32SwiftTests.swiftmodule","-output-file-map","/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32SwiftTests.build/output-file-map.json","-parse-as-library","-incremental","-c","@/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Bech32SwiftTests.build/sources","-I","/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/Modules","-target","arm64-apple-macosx14.0","-incremental","-enable-batch-mode","-serialize-diagnostics","-index-store-path","/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/index/store","-Onone","-enable-testing","-Xfrontend","-enable-cross-import-overlays","-j12","-DSWIFT_PACKAGE","-DDEBUG","-DSWIFT_MODULE_RESOURCE_BUNDLE_UNAVAILABLE","-module-cache-path","/Users/dariolass/Developer/Bech32Swift/.build/arm64-apple-macosx/debug/ModuleCache","-parseable-output","-parse-as-library","-swift-version","5","-plugin-path","/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/swift/host/plugins/testing","-sdk","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.0.sdk","-F","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks","-F","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks","-I","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib","-L","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/lib","-g","-Xcc","-isysroot","-Xcc","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX26.0.sdk","-Xcc","-F","-Xcc","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/Frameworks","-Xcc","-F","-Xcc","/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/Library/PrivateFrameworks","-Xcc","-fPIC","-Xcc","-g","-package-name","bech32swift"]
+
+  "PackageStructure":
+    tool: package-structure-tool
+    inputs: ["/Users/dariolass/Developer/Bech32Swift/Sources/Bech32Swift/","/Users/dariolass/Developer/Bech32Swift/Tests/Bech32SwiftTests/","/Users/dariolass/Developer/Bech32Swift/Package.swift","/Users/dariolass/Developer/Bech32Swift/Package.resolved"]
+    outputs: ["<PackageStructure>"]
+    description: "Planning build"
+    allow-missing-inputs: true
+

@@ -9,6 +9,7 @@ public enum Bech32Error: Error, LocalizedError, Equatable {
     case invalidCharacter(Character)
     case emptyHRP
     case emptyData
+    case invalidLength
     
     public var errorDescription: String? {
         switch self {
@@ -26,7 +27,8 @@ public enum Bech32Error: Error, LocalizedError, Equatable {
             return "Empty human-readable part"
         case .emptyData:
             return "Empty data part"
+        case .invalidLength:
+            return "Invalid Bech32 length"
         }
     }
 }
-

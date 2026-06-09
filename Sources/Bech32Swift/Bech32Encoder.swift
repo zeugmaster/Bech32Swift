@@ -12,30 +12,50 @@ public struct Bech32Encoder {
     /// - Parameters:
     ///   - hrp: The human-readable part
     ///   - data: Array of 5-bit values to encode
+    ///   - maximumLength: Optional maximum encoded length. BIP-0173 uses 90
+    ///     characters, while BOLT #11 explicitly allows longer strings.
     /// - Returns: A Bech32 encoded string
     /// - Throws: Bech32Error if encoding fails
-    public static func encode(hrp: String, data: [UInt8]) throws -> String {
+    public static func encode(hrp: String, data: [UInt8], maximumLength: Int? = nil) throws -> String {
         // Validate HRP
         guard !hrp.isEmpty else {
             throw Bech32Error.emptyHRP
+        }
+
+        for char in hrp {
+            guard let ascii = char.asciiValue, ascii >= 33 && ascii <= 126 else {
+                throw Bech32Error.invalidCharacter(char)
+            }
+        }
+
+        let hasLower = hrp.contains(where: { $0.isLowercase })
+        let hasUpper = hrp.contains(where: { $0.isUppercase })
+        if hasLower && hasUpper {
+            throw Bech32Error.mixedCase
         }
         
         // Validate all data values are 5-bit
         guard data.allSatisfy({ $0 < 32 }) else {
             throw Bech32Error.invalidBech32Encoding
         }
+
+        if let maximumLength, hrp.count + 1 + data.count + 6 > maximumLength {
+            throw Bech32Error.invalidLength
+        }
         
         // Create checksum
-        let checksum = createChecksum(hrp: hrp, data: data)
+        let normalizedHRP = hrp.lowercased()
+        let checksum = createChecksum(hrp: normalizedHRP, data: data)
         
         // Combine data and checksum
         let combined = data + checksum
         
         // Convert to characters
         var result = hrp + "1"
+        let outputCharset = hasUpper ? charset.uppercased() : charset
         for value in combined {
-            let index = charset.index(charset.startIndex, offsetBy: Int(value))
-            result.append(charset[index])
+            let index = outputCharset.index(outputCharset.startIndex, offsetBy: Int(value))
+            result.append(outputCharset[index])
         }
         
         return result
@@ -83,4 +103,3 @@ public struct Bech32Encoder {
         return chk
     }
 }
-

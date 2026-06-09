@@ -35,7 +35,12 @@ public struct Bech32Utilities {
                 result.append(UInt8((accumulator << (toBits - bits)) & UInt32(maxValue)))
             }
         } else {
-            // Verify padding is all zeros (leftover bits should be zero)
+            // Verify canonical padding. Without padding, a leftover group that
+            // could still contain another source value is non-canonical, and any
+            // remaining bits must be zero.
+            if fromBits > toBits && bits >= fromBits {
+                throw Bech32Error.invalidBech32Encoding
+            }
             if bits > 0 {
                 let paddingMask = UInt32((1 << bits) - 1)
                 if (accumulator & paddingMask) != 0 {
@@ -98,4 +103,3 @@ public struct Bech32Utilities {
         return Data(bytes)
     }
 }
-

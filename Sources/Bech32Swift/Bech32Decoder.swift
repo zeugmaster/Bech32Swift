@@ -22,10 +22,23 @@ public struct Bech32Decoder {
     }
     
     /// Decode a Bech32 string
-    /// - Parameter string: The Bech32 encoded string
+    /// - Parameters:
+    ///   - string: The Bech32 encoded string
+    ///   - maximumLength: Optional maximum encoded length. BIP-0173 uses 90
+    ///     characters, while BOLT #11 explicitly allows longer strings.
     /// - Returns: DecodedBech32 containing the HRP, data, and checksum
     /// - Throws: Bech32Error if the string is invalid
-    public static func decode(_ string: String) throws -> DecodedBech32 {
+    public static func decode(_ string: String, maximumLength: Int? = nil) throws -> DecodedBech32 {
+        if let maximumLength, string.count > maximumLength {
+            throw Bech32Error.invalidLength
+        }
+
+        for char in string {
+            guard let ascii = char.asciiValue, ascii >= 33 && ascii <= 126 else {
+                throw Bech32Error.invalidCharacter(char)
+            }
+        }
+
         // Check for mixed case
         let hasLower = string.contains(where: { $0.isLowercase })
         let hasUpper = string.contains(where: { $0.isUppercase })
@@ -113,4 +126,3 @@ public struct Bech32Decoder {
         return chk
     }
 }
-

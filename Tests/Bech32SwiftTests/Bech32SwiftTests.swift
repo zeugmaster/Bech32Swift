@@ -39,5 +39,42 @@ final class Bech32SwiftTests: XCTestCase {
         XCTAssertEqual(hrp, decoded.hrp)
         XCTAssertEqual(fiveBitData, decoded.data)
     }
-}
 
+    func testUppercaseHRPProducesUppercaseString() throws {
+        let encoded = try Bech32.encodeRaw(hrp: "BC", data: [0, 14, 20, 15])
+
+        XCTAssertEqual(encoded, encoded.uppercased())
+
+        let decoded = try Bech32.decodeRaw(encoded)
+        XCTAssertEqual(decoded.hrp, "bc")
+        XCTAssertEqual(decoded.data, [0, 14, 20, 15])
+    }
+
+    func testMixedCaseHRPRejectedWhenEncoding() {
+        XCTAssertThrowsError(try Bech32.encodeRaw(hrp: "bC", data: [1])) { error in
+            XCTAssertEqual(error as? Bech32Error, Bech32Error.mixedCase)
+        }
+    }
+
+    func testInvalidHRPCharacterRejected() {
+        XCTAssertThrowsError(try Bech32.encodeRaw(hrp: "bc\u{7f}", data: [1])) { error in
+            XCTAssertEqual(error as? Bech32Error, Bech32Error.invalidCharacter("\u{7f}"))
+        }
+    }
+
+    func testOptionalLengthLimit() {
+        let valid = "an83characterlonghumanreadablepartthatcontainsthenumber1andtheexcludedcharactersbio1tt5tgs"
+        let tooLong = "an84characterslonghumanreadablepartthatcontainsthenumber1andtheexcludedcharactersbio1569pvx"
+        XCTAssertNoThrow(try Bech32.decodeRaw(valid, maximumLength: 90))
+        XCTAssertNoThrow(try Bech32.decodeRaw(tooLong))
+        XCTAssertThrowsError(try Bech32.decodeRaw(tooLong, maximumLength: 90)) { error in
+            XCTAssertEqual(error as? Bech32Error, Bech32Error.invalidLength)
+        }
+    }
+
+    func testConvertBitsRejectsNonCanonicalUnpaddedGroups() {
+        XCTAssertThrowsError(try Bech32Utilities.convertBits(data: [255], fromBits: 8, toBits: 5, pad: false)) { error in
+            XCTAssertEqual(error as? Bech32Error, Bech32Error.invalidBech32Encoding)
+        }
+    }
+}

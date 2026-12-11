@@ -77,4 +77,27 @@ final class Bech32SwiftTests: XCTestCase {
             XCTAssertEqual(error as? Bech32Error, Bech32Error.invalidBech32Encoding)
         }
     }
+
+    func testParseBigEndianIntBounds() {
+        let ones12 = [UInt8](repeating: 31, count: 12)
+        let ones13 = [UInt8](repeating: 31, count: 13)
+
+        // Used to trap: 1 << 65 is 0 on UInt64, then 0 - 1 overflows.
+        XCTAssertNil(Bech32Utilities.parseBigEndianInt(from: ones13, bitCount: 65) as UInt64?)
+        XCTAssertNil(Bech32Utilities.parseBigEndianInt(from: ones12, bitCount: -1) as UInt64?)
+        XCTAssertNil(Bech32Utilities.parseBigEndianInt(from: ones12, bitCount: 61) as UInt64?)
+
+        XCTAssertEqual(Bech32Utilities.parseBigEndianInt(from: ones12, bitCount: 60) as UInt64?, (1 << 60) - 1)
+        XCTAssertEqual(Bech32Utilities.parseBigEndianInt(from: ones13, bitCount: 64) as UInt64?, .max)
+        // Leading 64 of 65 bits: the top bit must not be shifted out.
+        let topBit = [UInt8(1)] + [UInt8](repeating: 0, count: 12)
+        XCTAssertEqual(Bech32Utilities.parseBigEndianInt(from: topBit, bitCount: 64) as UInt64?, 1 << 59)
+        XCTAssertEqual(Bech32Utilities.parseBigEndianInt(from: [0b10101, 0b11000], bitCount: 7) as UInt64?, 0b1010111)
+        XCTAssertEqual(Bech32Utilities.parseBigEndianInt(from: [], bitCount: 0) as UInt64?, 0)
+
+        // Values that do not fit the requested type return nil instead of trapping.
+        XCTAssertNil(Bech32Utilities.parseBigEndianInt(from: ones13, bitCount: 64) as Int?)
+        XCTAssertNil(Bech32Utilities.parseBigEndianInt(from: [31, 31], bitCount: 10) as UInt8?)
+        XCTAssertEqual(Bech32Utilities.parseBigEndianInt(from: [31, 31], bitCount: 8) as UInt8?, 0xff)
+    }
 }

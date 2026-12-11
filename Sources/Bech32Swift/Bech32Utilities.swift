@@ -56,28 +56,23 @@ public struct Bech32Utilities {
     /// - Parameters:
     ///   - data: Array of 5-bit values
     ///   - bitCount: Number of bits to extract
-    /// - Returns: The parsed integer value, or nil if insufficient data
+    /// - Returns: The parsed integer value, or nil if insufficient data, `bitCount`
+    ///   is negative or above 64, or the value does not fit in `T`
     public static func parseBigEndianInt<T: FixedWidthInteger>(from data: [UInt8], bitCount: Int) -> T? {
-        guard bitCount <= data.count * 5 else {
+        guard bitCount >= 0, bitCount <= 64, bitCount <= data.count * 5 else {
             return nil
         }
-        
-        var result: T = 0
+
+        // Shift in only the leading bitCount bits so nothing overflows the UInt64.
         var accumulator: UInt64 = 0
-        var bitsAccumulated: Int = 0
-        
-        for value in data {
-            accumulator = (accumulator << 5) | UInt64(value)
-            bitsAccumulated += 5
+        var remaining = bitCount
+        for value in data where remaining > 0 {
+            let take = min(5, remaining)
+            accumulator = (accumulator << take) | UInt64(value >> (5 - take))
+            remaining -= take
         }
-        
-        // Extract exactly bitCount bits from the accumulator
-        let excessBits = (data.count * 5) - bitCount
-        accumulator >>= excessBits
-        
-        result = T(accumulator & ((1 << bitCount) - 1))
-        
-        return result
+
+        return T(exactly: accumulator)
     }
     
     /// Extract bytes from 5-bit data
